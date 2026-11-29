@@ -1,0 +1,750 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GlowCare | Skincare Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #faf8f5;
+    color: #333;
+}
+
+/* NAVBAR */
+
+header {
+    background: #fff;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px #00000010;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: bold;
+    color: #64836a;
+}
+
+nav a {
+    text-decoration: none;
+    color: #444;
+    margin: 0 12px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #789b7c;
+}
+
+.cart-button {
+    background: #64836a;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 60px 8%;
+    background: #e9eee5;
+    gap: 30px;
+}
+
+.hero-text {
+    max-width: 520px;
+}
+
+.hero-text h1 {
+    font-size: 55px;
+    color: #365d40;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero-text p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.primary-btn {
+    background: #64836a;
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    background: #365d40;
+    transform: translateY(-3px);
+}
+
+.hero img {
+    width: 43%;
+    max-width: 480px;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* SECTION */
+
+section {
+    padding: 75px 7%;
+}
+
+.heading {
+    text-align: center;
+    font-size: 36px;
+    color: #365d40;
+    margin-bottom: 12px;
+}
+
+.subheading {
+    text-align: center;
+    color: #888;
+    margin-bottom: 40px;
+}
+
+/* SEARCH */
+
+.search-box {
+    display: block;
+    margin: 0 auto 35px;
+    width: 100%;
+    max-width: 430px;
+    padding: 14px 20px;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    outline: none;
+    font-size: 15px;
+}
+
+.search-box:focus {
+    border-color: #64836a;
+}
+
+/* PRODUCTS */
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 28px;
+}
+
+.product {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 24px;
+    box-shadow: 0 4px 18px #00000010;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-7px);
+}
+
+.product img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.product h3 {
+    margin: 17px 0 8px;
+    color: #333;
+}
+
+.product p {
+    font-size: 14px;
+    color: #888;
+    padding: 0 12px;
+}
+
+.price {
+    display: block;
+    font-size: 21px;
+    font-weight: bold;
+    color: #64836a;
+    margin: 15px;
+}
+
+.add-btn {
+    background: #64836a;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.add-btn:hover {
+    background: #365d40;
+}
+
+/* OFFER */
+
+.offer {
+    background: #365d40;
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.offer h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.offer p {
+    margin-bottom: 25px;
+    font-size: 17px;
+}
+
+.offer .primary-btn {
+    background: white;
+    color: #365d40;
+}
+
+/* ABOUT */
+
+.about {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+}
+
+.about img {
+    width: 45%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.about-text h2 {
+    font-size: 35px;
+    color: #365d40;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: #777;
+    line-height: 1.9;
+}
+
+/* CART */
+
+.cart {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 18px #00000010;
+}
+
+.cart h2 {
+    color: #365d40;
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.remove {
+    color: red;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.total {
+    font-size: 23px;
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+/* FOOTER */
+
+footer {
+    background: #263d2c;
+    color: white;
+    text-align: center;
+    padding: 40px 15px;
+}
+
+footer h2 {
+    color: #b9d0b5;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    margin: 9px;
+    color: #ddd;
+}
+
+/* MOBILE */
+
+@media(max-width:768px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 40px;
+    }
+
+    .hero img {
+        width: 100%;
+        height: 300px;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+
+    .about img {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <div class="logo">GlowCare.</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="cart-button" onclick="showCart()">
+        Cart (<span id="cart-count">0</span>)
+    </button>
+
+</header>
+
+<!-- HERO SECTION -->
+
+<div class="hero" id="home">
+
+    <div class="hero-text">
+
+        <h1>Discover Your Natural Glow</h1>
+
+        <p>
+            Give your skin the love it deserves.
+            Explore our skincare collection designed
+            to make your daily skincare routine special.
+            Beautiful skin starts with self-care.
+        </p>
+
+        <a href="#products" class="primary-btn">
+            Shop Now
+        </a>
+
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=900"
+         alt="Skincare products">
+
+</div>
+
+<!-- PRODUCTS SECTION -->
+
+<section id="products">
+
+    <h2 class="heading">Our Skincare Collection</h2>
+
+    <p class="subheading">
+        Find the perfect skincare products for your routine.
+    </p>
+
+    <input
+        type="text"
+        id="search"
+        class="search-box"
+        placeholder="Search skincare products..."
+        oninput="searchProducts()"
+    >
+
+    <div class="product-container" id="product-container"></div>
+
+</section>
+
+<!-- SPECIAL OFFER -->
+
+<div class="offer">
+
+    <h2>Special Skincare Sale!</h2>
+
+    <p>
+        Treat yourself to a beautiful skincare routine.
+        Explore our collection today!
+    </p>
+
+    <a href="#products" class="primary-btn">
+        Explore Products
+    </a>
+
+</div>
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+
+    <div class="about">
+
+        <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=900"
+             alt="Skincare routine">
+
+        <div class="about-text">
+
+            <h2>About GlowCare</h2>
+
+            <p>
+                Welcome to GlowCare, your destination for
+                skincare essentials. We believe that skincare
+                is more than beauty. It is about confidence,
+                self-care and feeling good every day.
+                Discover products for your daily skincare
+                routine and enjoy your natural glow.
+            </p>
+
+            <br>
+
+            <a href="#products" class="primary-btn">
+                Shop Collection
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SHOPPING CART -->
+
+<section id="cart-section">
+
+    <div class="cart">
+
+        <h2>Your Shopping Cart</h2>
+
+        <div id="cart-items">
+            Your cart is empty.
+        </div>
+
+        <div class="total">
+            Total: Rs. <span id="total">0</span>
+        </div>
+
+        <button class="primary-btn" onclick="checkout()">
+            Checkout
+        </button>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+    <h2>GlowCare.</h2>
+
+    <p>Your Beauty, Your Confidence.</p>
+
+    <p>Email: support@glowcare.example</p>
+
+    <p>Pakistan</p>
+
+    <p>© 2026 GlowCare. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+// PRODUCT DATABASE
+
+const products = [
+
+{
+    name: "Vitamin C Serum",
+    price: 1200,
+    description: "A skincare serum for your daily routine.",
+    image: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=600"
+},
+
+{
+    name: "Hydrating Face Cream",
+    price: 1500,
+    description: "A rich moisturizer for soft-feeling skin.",
+    image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600"
+},
+
+{
+    name: "Gentle Face Wash",
+    price: 850,
+    description: "A gentle cleanser for everyday use.",
+    image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600"
+},
+
+{
+    name: "Sunscreen SPF 50",
+    price: 1100,
+    description: "Daily sun protection for your skin.",
+    image: "https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=600"
+},
+
+{
+    name: "Aloe Vera Gel",
+    price: 700,
+    description: "A refreshing skincare essential.",
+    image: "https://images.unsplash.com/photo-1601612628452-9e99ced43524?w=600"
+},
+
+{
+    name: "Night Repair Cream",
+    price: 1800,
+    description: "A nourishing cream for nighttime care.",
+    image: "https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=600"
+}
+
+];
+
+// CART
+
+let cart = [];
+
+// DISPLAY PRODUCTS
+
+function displayProducts(items) {
+
+    const container = document.getElementById("product-container");
+
+    container.innerHTML = "";
+
+    if(items.length === 0) {
+        container.innerHTML = "<p>No products found.</p>";
+        return;
+    }
+
+    items.forEach(product => {
+
+        const index = products.indexOf(product);
+
+        container.innerHTML += `
+
+            <div class="product">
+
+                <img src="${product.image}" alt="${product.name}">
+
+                <h3>${product.name}</h3>
+
+                <p>${product.description}</p>
+
+                <span class="price">
+                    Rs. ${product.price}
+                </span>
+
+                <button class="add-btn"
+                    onclick="addToCart(${index})">
+                    Add To Cart +
+                </button>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+// ADD TO CART
+
+function addToCart(index) {
+
+    cart.push(products[index]);
+
+    updateCart();
+
+    alert(products[index].name + " added to cart!");
+
+}
+
+// UPDATE CART
+
+function updateCart() {
+
+    const cartItems = document.getElementById("cart-items");
+
+    let total = 0;
+
+    cartItems.innerHTML = "";
+
+    if(cart.length === 0) {
+
+        cartItems.innerHTML = "Your cart is empty.";
+
+    }
+
+    cart.forEach((item,index) => {
+
+        total += item.price;
+
+        cartItems.innerHTML += `
+
+            <div class="cart-item">
+
+                <span>${item.name} - Rs. ${item.price}</span>
+
+                <button class="remove"
+                    onclick="removeItem(${index})">
+                    Remove
+                </button>
+
+            </div>
+
+        `;
+
+    });
+
+    document.getElementById("total").innerText = total;
+
+    document.getElementById("cart-count").innerText = cart.length;
+
+}
+
+// REMOVE PRODUCT
+
+function removeItem(index) {
+
+    cart.splice(index,1);
+
+    updateCart();
+
+}
+
+// SEARCH PRODUCTS
+
+function searchProducts() {
+
+    const search = document.getElementById("search")
+        .value.toLowerCase();
+
+    const filtered = products.filter(product =>
+        product.name.toLowerCase().includes(search)
+    );
+
+    displayProducts(filtered);
+
+}
+
+// SHOW CART
+
+function showCart() {
+
+    document.getElementById("cart-section")
+        .scrollIntoView({behavior:"smooth"});
+
+}
+
+// CHECKOUT
+
+function checkout() {
+
+    if(cart.length === 0) {
+
+        alert("Your shopping cart is empty!");
+
+        return;
+
+    }
+
+    const total = cart.reduce((sum,item) =>
+        sum + item.price,0);
+
+    alert(
+        "Thank you for shopping with GlowCare!\n" +
+        "Your total is Rs. " + total +
+        "\nThis is a demo checkout. No real order was placed."
+    );
+
+    cart = [];
+
+    updateCart();
+
+}
+
+// INITIALIZE WEBSITE
+
+displayProducts(products);
+
+</script>
+
+</body>
+</html>
